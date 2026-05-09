@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-AUDIT_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/macos-tiling/audit"
+AUDIT_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/hyprmac/audit"
 
 usage() {
   cat <<'EOF'
@@ -13,7 +13,7 @@ usage: macos-ui-tuning.sh <command>
   show       Print what "apply" changes (constants only; no writes).
 
 Snapshots live in:
-  ~/.config/macos-tiling/audit/run-<timestamp>/
+  ~/.config/hyprmac/audit/run-<timestamp>/
 
 Revert imports the exported plists from before "apply". If you changed the same domains
 manually after apply, those changes are overwritten for keys stored in that plist.

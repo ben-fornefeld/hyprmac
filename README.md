@@ -1,81 +1,58 @@
-# macos-tiling
+<div align="center">
 
-Portable **yabai** + **skhd** setup (BSP tiling, vim-style focus, ⌘1–⌘0 space focus). Configs live under `config/`.
+# Hyprmac
 
-## Requirements
+**Hyprland-style tiling for macOS.** One command. Sensible defaults. No yak-shaving.
 
-- macOS with [Homebrew](https://brew.sh) (the installer can bootstrap Homebrew).
-- **Accessibility** enabled for **yabai** and **skhd** after install.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-macOS-000000?logo=apple&logoColor=white)](https://www.apple.com/macos)
+[![Install: Homebrew](https://img.shields.io/badge/install-Homebrew-FBB040?logo=homebrew&logoColor=white)](https://brew.sh)
+[![Powered by yabai](https://img.shields.io/badge/yabai-tiling-success)](https://github.com/koekeishiya/yabai)
+[![Powered by skhd](https://img.shields.io/badge/skhd-hotkeys-success)](https://github.com/koekeishiya/skhd)
+[![Shell](https://img.shields.io/badge/shell-bash-4EAA25?logo=gnubash&logoColor=white)](#)
 
-## Install (Homebrew)
+</div>
 
-Replace `YOUR_GITHUB` in `Formula/macos-tiling.rb` with your repo slug, then:
+---
+
+## Demo
+
+<!-- Replace with a hosted demo (e.g. drag-and-drop an .mp4 into a GitHub issue/PR and paste the asset URL here). -->
+
+https://github.com/ben-fornefeld/hyprmac/assets/REPLACE_ME/demo.mp4
+
+---
+
+## Install
 
 ```bash
-brew tap koekeishiya/formulae
-brew install --HEAD ./Formula/macos-tiling.rb
-macos-tiling install
+brew tap ben-fornefeld/hyprmac https://github.com/ben-fornefeld/hyprmac
+brew install --HEAD hyprmac
+hyprmac install
 ```
 
-After you publish the repo, others can use a tap that points at this repository:
+Then grant **Accessibility** to `yabai` and `skhd` in **System Settings → Privacy & Security**.
+
+That's it — BSP tiling, vim-style focus, and ⌘1–⌘0 space switching are live.
+
+## Usage
 
 ```bash
-brew tap YOUR_GITHUB/macos-tiling https://github.com/YOUR_GITHUB/macos-tiling
-brew install macos-tiling --HEAD
-macos-tiling install
+hyprmac install                 # full install (brew + configs + services)
+hyprmac install --config-only   # redeploy configs after edits
+hyprmac ui apply                # tune Dock / Finder / animations
+hyprmac ui revert               # roll back UI tweaks
 ```
 
-`macos-tiling install` runs `brew tap koekeishiya/formulae` and installs **jq**, **yabai**, and **skhd** via Homebrew, copies configs, and starts services.
+UI tuning state is kept under `~/.config/hyprmac/audit/`.
+
+## Without Homebrew
 
 ```bash
-macos-tiling install --config-only
-```
-
-### Without the formula (clone)
-
-```bash
-brew tap koekeishiya/formulae
-chmod +x scripts/install.sh
+git clone https://github.com/ben-fornefeld/hyprmac && cd hyprmac
 ./scripts/install.sh
 ```
 
-Re-run after editing configs:
+## License
 
-```bash
-./scripts/install.sh --config-only
-```
-
-If Homebrew cannot build **yabai** / **skhd**, fix the Xcode / CLT issue brew reports or install those formulae manually, then:
-
-```bash
-macos-tiling install --config-only
-```
-
-## UI tuning (animations / Dock / Finder)
-
-```bash
-macos-tiling ui show
-macos-tiling ui apply
-macos-tiling ui list
-macos-tiling ui revert
-macos-tiling ui revert 20260502-120000
-```
-
-From a clone, `./scripts/macos-ui-tuning.sh` accepts the same arguments.
-
-State lives under `~/.config/macos-tiling/audit/run-<timestamp>/`.
-
-## Layout
-
-```
-Formula/
-  macos-tiling.rb   # brew tap / local install
-config/
-  yabai/yabairc
-  skhd/skhdrc
-scripts/
-  macos-tiling-entry.sh   # invoked by brew binary `macos-tiling`
-  lib/homebrew.sh
-  install.sh
-  macos-ui-tuning.sh
-```
+[MIT](LICENSE)

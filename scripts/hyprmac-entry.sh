@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 usage() {
   cat <<'EOF'
-usage: macos-tiling <command> [args…]
+usage: hyprmac <command> [args…]
 
 Commands:
   install [--config-only]          Install jq, yabai, skhd via Homebrew; deploy configs; start services
@@ -31,7 +31,7 @@ case "$cmd" in
   install) exec /bin/bash "$ROOT/scripts/install.sh" "$@" ;;
   ui) exec /bin/bash "$ROOT/scripts/macos-ui-tuning.sh" "$@" ;;
   *)
-    echo "macos-tiling: unknown command: $cmd" >&2
+    echo "hyprmac: unknown command: $cmd" >&2
     usage >&2
     exit 1
     ;;
