@@ -5,6 +5,8 @@ class Hyprmac < Formula
   license "MIT"
 
   depends_on "jq"
+  depends_on "koekeishiya/formulae/skhd"
+  depends_on "koekeishiya/formulae/yabai"
 
   def install
     pkgshare.install %w[config scripts]
@@ -17,7 +19,13 @@ class Hyprmac < Formula
 
   def caveats
     <<~EOS
-      Installs configs and a `hyprmac` helper; run `hyprmac install` to tap koekeishiya/formulae and install yabai + skhd via Homebrew.
+      yabai and skhd were installed as Homebrew dependencies. Finish the
+      setup with:
+
+        hyprmac install
+
+      to deploy configs and start the services. Then grant Accessibility to
+      yabai and skhd in System Settings → Privacy & Security.
     EOS
   end
 end
